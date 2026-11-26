@@ -19,6 +19,7 @@ function DataProducts({
   const {naavreCatalogueServiceUrl} = useContext(RuntimeConfigContext);
 
   const {data: session} = useSession()
+  const sessionAccessToken = session?.accessToken
   const [data, setData] = useState<GeoJsonObject>({'type': 'Feature'})
   const [geoJSON, setGeoJSON] = useState<L.GeoJSON | null>(null)
 
@@ -42,7 +43,7 @@ function DataProducts({
       {
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${accessToken || session?.accessToken}`,
+          'Authorization': `Bearer ${accessToken || sessionAccessToken}`,
         },
       }
     )
@@ -55,7 +56,7 @@ function DataProducts({
   } catch (error) {
     console.log(error);
   }
-  }, [map, naavreCatalogueServiceUrl, session?.accessToken, slug])
+  }, [map, naavreCatalogueServiceUrl, sessionAccessToken, slug])
 
 
   const onEachLayer = useCallback((layer: L.Layer) => {
@@ -88,7 +89,7 @@ function DataProducts({
   }, [geoJSON, onEachLayer])
 
   useEffect(() => {
-    getFeatures().then()
+    Promise.resolve().then(getFeatures)
   }, [getFeatures])
 
   useMapEvents({

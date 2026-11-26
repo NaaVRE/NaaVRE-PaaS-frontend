@@ -73,6 +73,7 @@ export default function VLabInstances({vlab, slug}: Props) {
   const {naavreCatalogueServiceUrl} = useContext(RuntimeConfigContext);
 
   const session = useSession()
+  const sessionAccessToken = session.data?.accessToken
 
   const [vlabInstances, setVlabInstances] = useState<Array<VLabInstance>>([])
   const [backendError, setBackendError] = useState(false)
@@ -118,7 +119,7 @@ export default function VLabInstances({vlab, slug}: Props) {
 
     const res = await fetch(`${naavreCatalogueServiceUrl}/virtual-lab-instances/?virtual_lab=${slug}`, {
       headers: {
-        'Authorization': `Bearer ${session.data.accessToken}`
+        'Authorization': `Bearer ${sessionAccessToken}`
       }
     });
     if (res.status !== 200) {
@@ -134,10 +135,10 @@ export default function VLabInstances({vlab, slug}: Props) {
       console.log(e)
       setBackendError(true)
     }
-  }, [naavreCatalogueServiceUrl, session.data?.accessToken, session.status, slug]);
+  }, [naavreCatalogueServiceUrl, sessionAccessToken, session.status, slug]);
 
   useEffect(() => {
-    fetchVlabInstances().then()
+    Promise.resolve().then(fetchVlabInstances)
   }, [fetchVlabInstances]);
 
   return (

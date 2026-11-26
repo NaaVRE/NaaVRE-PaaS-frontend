@@ -95,8 +95,10 @@ export function VLabsList({
     if (!listUrl) {
       return
     }
-    setLoading(true)
-    setError(false)
+    Promise.resolve().then(() => {
+      setLoading(true)
+      setError(false)
+    })
 
     const url = new URL(listUrl);
     if (enableFilters && searchParams) {

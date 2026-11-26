@@ -54,7 +54,7 @@ export default function WorkflowRuns({slug}: {slug?: string | string[]}) {
   }, [naavreCatalogueServiceUrl, session?.accessToken, slug]);
 
   useEffect(() => {
-    fetchAssets().then()
+    Promise.resolve().then(fetchAssets)
   }, [fetchAssets]);
 
   if (!session) {

@@ -54,7 +54,7 @@ export default function VLabPage({slug}: { slug: string }) {
   }, [naavreCatalogueServiceUrl, slug])
 
   useEffect(() => {
-    getVLabData().then();
+    Promise.resolve().then(getVLabData);
   }, [getVLabData]);
 
   return (
