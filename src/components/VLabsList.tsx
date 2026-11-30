@@ -58,6 +58,9 @@ export function VLabsList({
 
   // Update URL searchParams
   useEffect(() => {
+    if (!enableFilters) {
+      return
+    }
     const params = new URLSearchParams(searchParams?.toString() ?? '');
     if (enableFilters && debouncedSearch) {
       params.set("search", debouncedSearch);
@@ -76,7 +79,10 @@ export function VLabsList({
       const labelsStr = `labels=${activeLabelsEncoded.join(",")}`;
       paramsStr = paramsStr ? `${paramsStr}&${labelsStr}` : labelsStr;
     }
-    router.replace(`${pathname}?${paramsStr}`, {scroll: false});
+    // Only navigate if the URL changed, as navigating updates searchParams and re-triggers this effect
+    if (new URLSearchParams(paramsStr).toString() !== (searchParams?.toString() ?? '')) {
+      router.replace(`${pathname}?${paramsStr}`, {scroll: false});
+    }
   }, [router, pathname, searchParams, enableFilters, debouncedSearch, activeLabels])
 
   // Fetch labels
@@ -95,8 +101,10 @@ export function VLabsList({
     if (!listUrl) {
       return
     }
-    setLoading(true)
-    setError(false)
+    Promise.resolve().then(() => {
+      setLoading(true)
+      setError(false)
+    })
 
     const url = new URL(listUrl);
     if (enableFilters && searchParams) {

@@ -6,7 +6,7 @@
     "dev": "next dev --turbopack -p 29300",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint ."
   },
   "dependencies": {
     "@fontsource/titillium-web": "^5.2.8",
@@ -16,7 +16,7 @@
     "clsx": "^2.1.1",
     "contrast-color": "^1.0.1",
     "leaflet": "^1.9.4",
-    "next": "15.5.29",
+    "next": "16.4.6",
     "next-auth": "^4.24.15",
     "object-hash": "^3.0.0",
     "react": "^19.0.0",
@@ -36,7 +36,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "15.5.4",
+    "eslint-config-next": "16.4.6",
     "tailwindcss": "^4",
     "typescript": "^5"
   }
