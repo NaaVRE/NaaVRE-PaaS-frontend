@@ -6,6 +6,15 @@ type MarkdownNode = {
   type: string;
   value?: string;
   children?: MarkdownNode[];
+  data?: {
+    hName: string;
+    hProperties: {
+      src: string;
+      controls: boolean;
+      preload: string;
+      playsInline: boolean;
+    };
+  };
 };
 
 function remarkVideoTags() {
@@ -13,14 +22,18 @@ function remarkVideoTags() {
     function transform(node: MarkdownNode) {
       if (!node.children) return;
 
-      node.children = node.children.map((child) => {
+      const children: MarkdownNode[] = [];
+
+      for (let index = 0; index < node.children.length; index += 1) {
+        const child = node.children[index];
+
         if (child.type === "html" && child.value) {
           const videoTag = child.value.match(/^<video\b([^>]*)>\s*(?:<\/video\s*>)?$/i);
           const src = videoTag?.[1].match(/\bsrc\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/i);
           const href = src?.[1] ?? src?.[2] ?? src?.[3];
 
           if (href) {
-            return {
+            children.push({
               type: "video",
               data: {
                 hName: "video",
@@ -31,13 +44,21 @@ function remarkVideoTags() {
                   playsInline: true,
                 },
               },
-            };
+            });
+
+            if (node.children[index + 1]?.type === "html" &&
+                /^<\/video\s*>$/i.test(node.children[index + 1].value ?? "")) {
+              index += 1;
+            }
+            continue;
           }
         }
 
         transform(child);
-        return child;
-      });
+        children.push(child);
+      }
+
+      node.children = children;
     }
 
     transform(tree);
