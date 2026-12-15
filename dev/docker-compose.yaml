@@ -18,7 +18,7 @@ services:
       - '127.0.0.1:29801:29801'
 
   catalogue-service:
-    image: ghcr.io/naavre/naavre-catalogue-service:v0.6.6
+    image: ghcr.io/naavre/naavre-catalogue-service:v0.6.15
     network_mode: service:app
     volumes:
       - ./catalogue-fixtures.json:/code/app/fixtures.json
