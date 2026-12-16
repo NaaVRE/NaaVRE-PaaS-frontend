@@ -1,0 +1,30 @@
+{
+  "vl_configurations": [
+    {
+      "name": "test-virtual-lab-1",
+      "wf_engine_config": {
+        "name": "argo",
+        "api_endpoint": "http://localhost:29803/",
+        "access_token": "Bearer fake-argo-token",
+        "service_account": "executor",
+        "namespace": "argo",
+        "secrets_creator_api_endpoint": "https://secrets-creator.example.org/",
+        "secrets_creator_api_token": "fake-secrets-creator-token",
+        "workdir_storage_size": "1Gi"
+      }
+    },
+    {
+      "name": "test-virtual-lab-2",
+      "wf_engine_config": {
+        "name": "argo",
+        "api_endpoint": "http://localhost:29803/",
+        "access_token": "Bearer fake-argo-token",
+        "service_account": "executor",
+        "namespace": "argo",
+        "secrets_creator_api_endpoint": "https://secrets-creator.example.org/",
+        "secrets_creator_api_token": "fake-secrets-creator-token",
+        "workdir_storage_size": "1Gi"
+      }
+    }
+  ]
+}

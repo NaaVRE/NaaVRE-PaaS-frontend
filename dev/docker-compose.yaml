@@ -16,6 +16,10 @@ services:
       - '127.0.0.1:29901:29901'
       # keycloak
       - '127.0.0.1:29801:29801'
+      # workflow service
+      - '127.0.0.1:29802:29802'
+      # argo mock
+      - '127.0.0.1:29803:29803'
 
   catalogue-service:
     image: ghcr.io/naavre/naavre-catalogue-service:v0.6.15
@@ -40,6 +44,37 @@ services:
       S3_SECRET_KEY: fake-s3-secret-key
       OIDC_CONFIGURATION_URL: http://localhost:29801/realms/vre/.well-known/openid-configuration
       CORS_ALLOWED_ORIGIN_REGEXES: http://localhost:29300
+
+  workflow-service:
+    image: ghcr.io/naavre/naavre-workflow-service:v0.5.3
+    network_mode: service:app
+    volumes:
+      - ./workflow-config.json:/configuration.json:ro
+    environment:
+      DEBUG: "true"
+      VERIFY_SSL: "false"
+      CONFIG_FILE_URL: /configuration.json
+      ROOT_PATH: ""
+      OIDC_CONFIGURATION_URL: http://localhost:29801/realms/vre/.well-known/openid-configuration
+    # Allow CORS for frontend
+    command:
+      - python
+      - -c
+      - |
+        import uvicorn
+        from fastapi.middleware.cors import CORSMiddleware
+        from app.main import app
+        app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:29300"], allow_methods=["*"], allow_headers=["*"])
+        uvicorn.run(app, host="0.0.0.0", port=29802)
+
+  argo-mock:
+    image: mockserver/mockserver:9.4.1
+    network_mode: service:app
+    volumes:
+      - ./argo-mock-expectations.json:/config/argo-mock-expectations.json:ro
+    environment:
+      MOCKSERVER_SERVER_PORT: 29803
+      MOCKSERVER_INITIALIZATION_JSON_PATH: /config/argo-mock-expectations.json
 
   catalogue-db:
     image: postgres:17

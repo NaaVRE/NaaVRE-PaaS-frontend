@@ -1,0 +1,360 @@
+[
+  {
+    "id": "test-workflow-pndng-0",
+    "priority": 4,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/api/v1/workflows/argo/test-workflow-pndng",
+      "headers": {
+        "Authorization": [
+          "Bearer fake-argo-token"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "type": "JSON",
+        "json": {
+          "metadata": {
+            "name": "test-workflow-pndng",
+            "namespace": "argo"
+          },
+          "status": {
+            "phase": "Pending",
+            "progress": "0/2",
+            "nodes": {
+              "test-workflow-pndng": {
+                "id": "test-workflow-pndng",
+                "name": "test-workflow-pndng",
+                "displayName": "test-workflow-pndng",
+                "type": "DAG",
+                "phase": "Pending"
+              },
+              "test-workflow-pndng-1": {
+                "id": "test-workflow-pndng-1",
+                "name": "test-workflow-pndng.cell-1",
+                "displayName": "cell-1",
+                "type": "Pod",
+                "phase": "Pending"
+              },
+              "test-workflow-pndng-2": {
+                "id": "test-workflow-pndng-2",
+                "name": "test-workflow-pndng.cell-2",
+                "displayName": "cell-2",
+                "type": "Pod",
+                "phase": "Pending"
+              }
+            }
+          }
+        }
+      }
+    },
+    "times": {
+      "remainingTimes": 2,
+      "unlimited": false
+    }
+  },
+  {
+    "id": "test-workflow-pndng-1",
+    "priority": 3,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/api/v1/workflows/argo/test-workflow-pndng",
+      "headers": {
+        "Authorization": [
+          "Bearer fake-argo-token"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "type": "JSON",
+        "json": {
+          "metadata": {
+            "name": "test-workflow-pndng",
+            "namespace": "argo"
+          },
+          "status": {
+            "phase": "Running",
+            "progress": "0/2",
+            "nodes": {
+              "test-workflow-pndng": {
+                "id": "test-workflow-pndng",
+                "name": "test-workflow-pndng",
+                "displayName": "test-workflow-pndng",
+                "type": "DAG",
+                "phase": "Running"
+              },
+              "test-workflow-pndng-1": {
+                "id": "test-workflow-pndng-1",
+                "name": "test-workflow-pndng.cell-1",
+                "displayName": "cell-1",
+                "type": "Pod",
+                "phase": "Running"
+              },
+              "test-workflow-pndng-2": {
+                "id": "test-workflow-pndng-2",
+                "name": "test-workflow-pndng.cell-2",
+                "displayName": "cell-2",
+                "type": "Pod",
+                "phase": "Pending"
+              }
+            }
+          }
+        }
+      }
+    },
+    "times": {
+      "remainingTimes": 2,
+      "unlimited": false
+    }
+  },
+  {
+    "id": "test-workflow-pndng-2",
+    "priority": 2,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/api/v1/workflows/argo/test-workflow-pndng",
+      "headers": {
+        "Authorization": [
+          "Bearer fake-argo-token"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "type": "JSON",
+        "json": {
+          "metadata": {
+            "name": "test-workflow-pndng",
+            "namespace": "argo"
+          },
+          "status": {
+            "phase": "Running",
+            "progress": "1/2",
+            "nodes": {
+              "test-workflow-pndng": {
+                "id": "test-workflow-pndng",
+                "name": "test-workflow-pndng",
+                "displayName": "test-workflow-pndng",
+                "type": "DAG",
+                "phase": "Running"
+              },
+              "test-workflow-pndng-1": {
+                "id": "test-workflow-pndng-1",
+                "name": "test-workflow-pndng.cell-1",
+                "displayName": "cell-1",
+                "type": "Pod",
+                "phase": "Succeeded"
+              },
+              "test-workflow-pndng-2": {
+                "id": "test-workflow-pndng-2",
+                "name": "test-workflow-pndng.cell-2",
+                "displayName": "cell-2",
+                "type": "Pod",
+                "phase": "Running"
+              }
+            }
+          }
+        }
+      }
+    },
+    "times": {
+      "remainingTimes": 2,
+      "unlimited": false
+    }
+  },
+  {
+    "id": "test-workflow-pndng-3",
+    "priority": 1,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/api/v1/workflows/argo/test-workflow-pndng",
+      "headers": {
+        "Authorization": [
+          "Bearer fake-argo-token"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "type": "JSON",
+        "json": {
+          "metadata": {
+            "name": "test-workflow-pndng",
+            "namespace": "argo"
+          },
+          "status": {
+            "phase": "Succeeded",
+            "progress": "2/2",
+            "nodes": {
+              "test-workflow-pndng": {
+                "id": "test-workflow-pndng",
+                "name": "test-workflow-pndng",
+                "displayName": "test-workflow-pndng",
+                "type": "DAG",
+                "phase": "Succeeded"
+              },
+              "test-workflow-pndng-1": {
+                "id": "test-workflow-pndng-1",
+                "name": "test-workflow-pndng.cell-1",
+                "displayName": "cell-1",
+                "type": "Pod",
+                "phase": "Succeeded"
+              },
+              "test-workflow-pndng-2": {
+                "id": "test-workflow-pndng-2",
+                "name": "test-workflow-pndng.cell-2",
+                "displayName": "cell-2",
+                "type": "Pod",
+                "phase": "Succeeded"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "test-workflow-rnnng-0",
+    "priority": 2,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/api/v1/workflows/argo/test-workflow-rnnng",
+      "headers": {
+        "Authorization": [
+          "Bearer fake-argo-token"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "type": "JSON",
+        "json": {
+          "metadata": {
+            "name": "test-workflow-rnnng",
+            "namespace": "argo"
+          },
+          "status": {
+            "phase": "Running",
+            "progress": "1/2",
+            "nodes": {
+              "test-workflow-rnnng": {
+                "id": "test-workflow-rnnng",
+                "name": "test-workflow-rnnng",
+                "displayName": "test-workflow-rnnng",
+                "type": "DAG",
+                "phase": "Running"
+              },
+              "test-workflow-rnnng-1": {
+                "id": "test-workflow-rnnng-1",
+                "name": "test-workflow-rnnng.cell-1",
+                "displayName": "cell-1",
+                "type": "Pod",
+                "phase": "Succeeded"
+              },
+              "test-workflow-rnnng-2": {
+                "id": "test-workflow-rnnng-2",
+                "name": "test-workflow-rnnng.cell-2",
+                "displayName": "cell-2",
+                "type": "Pod",
+                "phase": "Running"
+              }
+            }
+          }
+        }
+      }
+    },
+    "times": {
+      "remainingTimes": 3,
+      "unlimited": false
+    }
+  },
+  {
+    "id": "test-workflow-rnnng-1",
+    "priority": 1,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/api/v1/workflows/argo/test-workflow-rnnng",
+      "headers": {
+        "Authorization": [
+          "Bearer fake-argo-token"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "type": "JSON",
+        "json": {
+          "metadata": {
+            "name": "test-workflow-rnnng",
+            "namespace": "argo"
+          },
+          "status": {
+            "phase": "Failed",
+            "progress": "1/2",
+            "nodes": {
+              "test-workflow-rnnng": {
+                "id": "test-workflow-rnnng",
+                "name": "test-workflow-rnnng",
+                "displayName": "test-workflow-rnnng",
+                "type": "DAG",
+                "phase": "Failed"
+              },
+              "test-workflow-rnnng-1": {
+                "id": "test-workflow-rnnng-1",
+                "name": "test-workflow-rnnng.cell-1",
+                "displayName": "cell-1",
+                "type": "Pod",
+                "phase": "Succeeded"
+              },
+              "test-workflow-rnnng-2": {
+                "id": "test-workflow-rnnng-2",
+                "name": "test-workflow-rnnng.cell-2",
+                "displayName": "cell-2",
+                "type": "Pod",
+                "phase": "Failed"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+]
