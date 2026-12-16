@@ -155,5 +155,787 @@
       "status": "Succeeded",
       "progress": "5/5"
     }
+  },
+  {
+    "model": "base_assets.baseasset",
+    "pk": "00000000-0000-0000-0001-000000000000",
+    "fields": {
+      "title": "test-workflow.naavrewf",
+      "description": "",
+      "created": "2026-01-01T10:00:00.000Z",
+      "modified": "2026-01-01T10:00:00.000Z",
+      "owner": 2,
+      "virtual_lab": "test-virtual-lab-1",
+      "shared_with_scopes": [],
+      "shared_with_users": []
+    }
+  },
+  {
+    "model": "file_assets.fileasset",
+    "pk": "00000000-0000-0000-0001-000000000000",
+    "fields": {
+      "file": "files/00000000-0000-0000-0001-000000000000/test-workflow.naavrewf",
+      "sha256sum": null
+    }
+  },
+  {
+    "model": "workflow_files.workflowfile",
+    "pk": "00000000-0000-0000-0001-000000000000",
+    "fields": {
+      "version": 1
+    }
+  },
+  {
+    "model": "base_assets.baseasset",
+    "pk": "00000000-0000-0000-0001-000000000001",
+    "fields": {
+      "title": "other-user-workflow.naavrewf",
+      "description": "",
+      "created": "2026-01-01T10:00:00.000Z",
+      "modified": "2026-01-01T10:00:00.000Z",
+      "owner": 3,
+      "virtual_lab": "test-virtual-lab-1",
+      "shared_with_scopes": [],
+      "shared_with_users": []
+    }
+  },
+  {
+    "model": "file_assets.fileasset",
+    "pk": "00000000-0000-0000-0001-000000000001",
+    "fields": {
+      "file": "files/00000000-0000-0000-0001-000000000001/other-user-workflow.naavrewf",
+      "sha256sum": null
+    }
+  },
+  {
+    "model": "workflow_files.workflowfile",
+    "pk": "00000000-0000-0000-0001-000000000001",
+    "fields": {
+      "version": 1
+    }
+  },
+  {
+    "model": "base_assets.baseasset",
+    "pk": "00000000-0000-0000-0001-000000000002",
+    "fields": {
+      "title": "test-workflow-lab-2.naavrewf",
+      "description": "",
+      "created": "2026-01-01T10:00:00.000Z",
+      "modified": "2026-01-01T10:00:00.000Z",
+      "owner": 2,
+      "virtual_lab": "test-virtual-lab-2",
+      "shared_with_scopes": [],
+      "shared_with_users": []
+    }
+  },
+  {
+    "model": "file_assets.fileasset",
+    "pk": "00000000-0000-0000-0001-000000000002",
+    "fields": {
+      "file": "files/00000000-0000-0000-0001-000000000002/test-workflow-lab-2.naavrewf",
+      "sha256sum": null
+    }
+  },
+  {
+    "model": "workflow_files.workflowfile",
+    "pk": "00000000-0000-0000-0001-000000000002",
+    "fields": {
+      "version": 1
+    }
+  },
+  {
+    "model": "base_assets.baseasset",
+    "pk": "00000000-0000-0000-0002-000000000000",
+    "fields": {
+      "title": "test-workflow-unkwn",
+      "description": "",
+      "created": "2026-01-02T10:00:00.000Z",
+      "modified": "2026-01-02T10:00:00.000Z",
+      "owner": 2,
+      "virtual_lab": "test-virtual-lab-1",
+      "shared_with_scopes": [],
+      "shared_with_users": []
+    }
+  },
+  {
+    "model": "workflow_runs.baseworkflowrun",
+    "pk": "00000000-0000-0000-0002-000000000000",
+    "fields": {
+      "workflow_file": "00000000-0000-0000-0001-000000000000",
+      "parameters": []
+    }
+  },
+  {
+    "model": "workflow_runs.argoworkflowrun",
+    "pk": "00000000-0000-0000-0002-000000000000",
+    "fields": {
+      "run_url": "http://localhost:29803/workflows/argo/test-workflow-unkwn",
+      "phase": "",
+      "progress": "",
+      "nodes": {}
+    }
+  },
+  {
+    "model": "base_assets.baseasset",
+    "pk": "00000000-0000-0000-0002-000000000001",
+    "fields": {
+      "title": "test-workflow-pndng",
+      "description": "",
+      "created": "2026-01-02T11:00:00.000Z",
+      "modified": "2026-01-02T11:00:00.000Z",
+      "owner": 2,
+      "virtual_lab": "test-virtual-lab-1",
+      "shared_with_scopes": [],
+      "shared_with_users": []
+    }
+  },
+  {
+    "model": "workflow_runs.baseworkflowrun",
+    "pk": "00000000-0000-0000-0002-000000000001",
+    "fields": {
+      "workflow_file": "00000000-0000-0000-0001-000000000000",
+      "parameters": []
+    }
+  },
+  {
+    "model": "workflow_runs.argoworkflowrun",
+    "pk": "00000000-0000-0000-0002-000000000001",
+    "fields": {
+      "run_url": "http://localhost:29803/workflows/argo/test-workflow-pndng",
+      "phase": "Pending",
+      "progress": "0/2",
+      "nodes": {
+        "test-workflow-pndng": {
+          "id": "test-workflow-pndng",
+          "name": "test-workflow-pndng",
+          "displayName": "test-workflow-pndng",
+          "phase": "Pending"
+        },
+        "test-workflow-pndng-1": {
+          "id": "test-workflow-pndng-1",
+          "name": "test-workflow-pndng.cell-1",
+          "displayName": "cell-1",
+          "phase": "Pending"
+        },
+        "test-workflow-pndng-2": {
+          "id": "test-workflow-pndng-2",
+          "name": "test-workflow-pndng.cell-2",
+          "displayName": "cell-2",
+          "phase": "Pending"
+        }
+      }
+    }
+  },
+  {
+    "model": "base_assets.baseasset",
+    "pk": "00000000-0000-0000-0002-000000000002",
+    "fields": {
+      "title": "test-workflow-rnnng",
+      "description": "",
+      "created": "2026-01-02T12:00:00.000Z",
+      "modified": "2026-01-02T12:00:00.000Z",
+      "owner": 2,
+      "virtual_lab": "test-virtual-lab-1",
+      "shared_with_scopes": [],
+      "shared_with_users": []
+    }
+  },
+  {
+    "model": "workflow_runs.baseworkflowrun",
+    "pk": "00000000-0000-0000-0002-000000000002",
+    "fields": {
+      "workflow_file": "00000000-0000-0000-0001-000000000000",
+      "parameters": []
+    }
+  },
+  {
+    "model": "workflow_runs.argoworkflowrun",
+    "pk": "00000000-0000-0000-0002-000000000002",
+    "fields": {
+      "run_url": "http://localhost:29803/workflows/argo/test-workflow-rnnng",
+      "phase": "Running",
+      "progress": "1/2",
+      "nodes": {
+        "test-workflow-rnnng": {
+          "id": "test-workflow-rnnng",
+          "name": "test-workflow-rnnng",
+          "displayName": "test-workflow-rnnng",
+          "phase": "Running"
+        },
+        "test-workflow-rnnng-1": {
+          "id": "test-workflow-rnnng-1",
+          "name": "test-workflow-rnnng.cell-1",
+          "displayName": "cell-1",
+          "phase": "Succeeded"
+        },
+        "test-workflow-rnnng-2": {
+          "id": "test-workflow-rnnng-2",
+          "name": "test-workflow-rnnng.cell-2",
+          "displayName": "cell-2",
+          "phase": "Running"
+        }
+      }
+    }
+  },
+  {
+    "model": "base_assets.baseasset",
+    "pk": "00000000-0000-0000-0002-000000000003",
+    "fields": {
+      "title": "test-workflow-sccdd",
+      "description": "",
+      "created": "2026-01-02T13:00:00.000Z",
+      "modified": "2026-01-02T13:00:00.000Z",
+      "owner": 2,
+      "virtual_lab": "test-virtual-lab-1",
+      "shared_with_scopes": [],
+      "shared_with_users": []
+    }
+  },
+  {
+    "model": "workflow_runs.baseworkflowrun",
+    "pk": "00000000-0000-0000-0002-000000000003",
+    "fields": {
+      "workflow_file": "00000000-0000-0000-0001-000000000000",
+      "parameters": []
+    }
+  },
+  {
+    "model": "workflow_runs.argoworkflowrun",
+    "pk": "00000000-0000-0000-0002-000000000003",
+    "fields": {
+      "run_url": "http://localhost:29803/workflows/argo/test-workflow-sccdd",
+      "phase": "Succeeded",
+      "progress": "2/2",
+      "nodes": {
+        "test-workflow-sccdd": {
+          "id": "test-workflow-sccdd",
+          "name": "test-workflow-sccdd",
+          "displayName": "test-workflow-sccdd",
+          "phase": "Succeeded"
+        },
+        "test-workflow-sccdd-1": {
+          "id": "test-workflow-sccdd-1",
+          "name": "test-workflow-sccdd.cell-1",
+          "displayName": "cell-1",
+          "phase": "Succeeded"
+        },
+        "test-workflow-sccdd-2": {
+          "id": "test-workflow-sccdd-2",
+          "name": "test-workflow-sccdd.cell-2",
+          "displayName": "cell-2",
+          "phase": "Succeeded"
+        }
+      }
+    }
+  },
+  {
+    "model": "base_assets.baseasset",
+    "pk": "00000000-0000-0000-0002-000000000004",
+    "fields": {
+      "title": "test-workflow-faild",
+      "description": "",
+      "created": "2026-01-02T14:00:00.000Z",
+      "modified": "2026-01-02T14:00:00.000Z",
+      "owner": 2,
+      "virtual_lab": "test-virtual-lab-1",
+      "shared_with_scopes": [],
+      "shared_with_users": []
+    }
+  },
+  {
+    "model": "workflow_runs.baseworkflowrun",
+    "pk": "00000000-0000-0000-0002-000000000004",
+    "fields": {
+      "workflow_file": "00000000-0000-0000-0001-000000000000",
+      "parameters": []
+    }
+  },
+  {
+    "model": "workflow_runs.argoworkflowrun",
+    "pk": "00000000-0000-0000-0002-000000000004",
+    "fields": {
+      "run_url": "http://localhost:29803/workflows/argo/test-workflow-faild",
+      "phase": "Failed",
+      "progress": "1/2",
+      "nodes": {
+        "test-workflow-faild": {
+          "id": "test-workflow-faild",
+          "name": "test-workflow-faild",
+          "displayName": "test-workflow-faild",
+          "phase": "Failed"
+        },
+        "test-workflow-faild-1": {
+          "id": "test-workflow-faild-1",
+          "name": "test-workflow-faild.cell-1",
+          "displayName": "cell-1",
+          "phase": "Succeeded"
+        },
+        "test-workflow-faild-2": {
+          "id": "test-workflow-faild-2",
+          "name": "test-workflow-faild.cell-2",
+          "displayName": "cell-2",
+          "phase": "Failed"
+        }
+      }
+    }
+  },
+  {
+    "model": "base_assets.baseasset",
+    "pk": "00000000-0000-0000-0002-000000000005",
+    "fields": {
+      "title": "test-workflow-error",
+      "description": "",
+      "created": "2026-01-02T15:00:00.000Z",
+      "modified": "2026-01-02T15:00:00.000Z",
+      "owner": 2,
+      "virtual_lab": "test-virtual-lab-1",
+      "shared_with_scopes": [],
+      "shared_with_users": []
+    }
+  },
+  {
+    "model": "workflow_runs.baseworkflowrun",
+    "pk": "00000000-0000-0000-0002-000000000005",
+    "fields": {
+      "workflow_file": "00000000-0000-0000-0001-000000000000",
+      "parameters": []
+    }
+  },
+  {
+    "model": "workflow_runs.argoworkflowrun",
+    "pk": "00000000-0000-0000-0002-000000000005",
+    "fields": {
+      "run_url": "http://localhost:29803/workflows/argo/test-workflow-error",
+      "phase": "Error",
+      "progress": "0/2",
+      "nodes": {
+        "test-workflow-error": {
+          "id": "test-workflow-error",
+          "name": "test-workflow-error",
+          "displayName": "test-workflow-error",
+          "phase": "Error"
+        },
+        "test-workflow-error-1": {
+          "id": "test-workflow-error-1",
+          "name": "test-workflow-error.cell-1",
+          "displayName": "cell-1",
+          "phase": "Error"
+        },
+        "test-workflow-error-2": {
+          "id": "test-workflow-error-2",
+          "name": "test-workflow-error.cell-2",
+          "displayName": "cell-2",
+          "phase": "Omitted"
+        }
+      }
+    }
+  },
+  {
+    "model": "base_assets.baseasset",
+    "pk": "00000000-0000-0000-0002-000000000006",
+    "fields": {
+      "title": "other-user-workflow-sccdd",
+      "description": "",
+      "created": "2026-01-02T16:00:00.000Z",
+      "modified": "2026-01-02T16:00:00.000Z",
+      "owner": 3,
+      "virtual_lab": "test-virtual-lab-1",
+      "shared_with_scopes": [],
+      "shared_with_users": []
+    }
+  },
+  {
+    "model": "workflow_runs.baseworkflowrun",
+    "pk": "00000000-0000-0000-0002-000000000006",
+    "fields": {
+      "workflow_file": "00000000-0000-0000-0001-000000000001",
+      "parameters": []
+    }
+  },
+  {
+    "model": "workflow_runs.argoworkflowrun",
+    "pk": "00000000-0000-0000-0002-000000000006",
+    "fields": {
+      "run_url": "http://localhost:29803/workflows/argo/other-user-workflow-sccdd",
+      "phase": "Succeeded",
+      "progress": "2/2",
+      "nodes": {
+        "other-user-workflow-sccdd": {
+          "id": "other-user-workflow-sccdd",
+          "name": "other-user-workflow-sccdd",
+          "displayName": "other-user-workflow-sccdd",
+          "phase": "Succeeded"
+        },
+        "other-user-workflow-sccdd-1": {
+          "id": "other-user-workflow-sccdd-1",
+          "name": "other-user-workflow-sccdd.cell-1",
+          "displayName": "cell-1",
+          "phase": "Succeeded"
+        },
+        "other-user-workflow-sccdd-2": {
+          "id": "other-user-workflow-sccdd-2",
+          "name": "other-user-workflow-sccdd.cell-2",
+          "displayName": "cell-2",
+          "phase": "Succeeded"
+        }
+      }
+    }
+  },
+  {
+    "model": "base_assets.baseasset",
+    "pk": "00000000-0000-0000-0002-000000000007",
+    "fields": {
+      "title": "test-workflow-lab-2-sccdd",
+      "description": "",
+      "created": "2026-01-02T17:00:00.000Z",
+      "modified": "2026-01-02T17:00:00.000Z",
+      "owner": 2,
+      "virtual_lab": "test-virtual-lab-2",
+      "shared_with_scopes": [],
+      "shared_with_users": []
+    }
+  },
+  {
+    "model": "workflow_runs.baseworkflowrun",
+    "pk": "00000000-0000-0000-0002-000000000007",
+    "fields": {
+      "workflow_file": "00000000-0000-0000-0001-000000000002",
+      "parameters": []
+    }
+  },
+  {
+    "model": "workflow_runs.argoworkflowrun",
+    "pk": "00000000-0000-0000-0002-000000000007",
+    "fields": {
+      "run_url": "http://localhost:29803/workflows/argo/test-workflow-lab-2-sccdd",
+      "phase": "Succeeded",
+      "progress": "2/2",
+      "nodes": {
+        "test-workflow-lab-2-sccdd": {
+          "id": "test-workflow-lab-2-sccdd",
+          "name": "test-workflow-lab-2-sccdd",
+          "displayName": "test-workflow-lab-2-sccdd",
+          "phase": "Succeeded"
+        },
+        "test-workflow-lab-2-sccdd-1": {
+          "id": "test-workflow-lab-2-sccdd-1",
+          "name": "test-workflow-lab-2-sccdd.cell-1",
+          "displayName": "cell-1",
+          "phase": "Succeeded"
+        },
+        "test-workflow-lab-2-sccdd-2": {
+          "id": "test-workflow-lab-2-sccdd-2",
+          "name": "test-workflow-lab-2-sccdd.cell-2",
+          "displayName": "cell-2",
+          "phase": "Succeeded"
+        }
+      }
+    }
+  },
+  {
+    "model": "base_assets.baseasset",
+    "pk": "00000000-0000-0000-0002-000000000008",
+    "fields": {
+      "title": "test-workflow-old01",
+      "description": "",
+      "created": "2026-01-01T11:00:00.000Z",
+      "modified": "2026-01-01T11:00:00.000Z",
+      "owner": 2,
+      "virtual_lab": "test-virtual-lab-1",
+      "shared_with_scopes": [],
+      "shared_with_users": []
+    }
+  },
+  {
+    "model": "workflow_runs.baseworkflowrun",
+    "pk": "00000000-0000-0000-0002-000000000008",
+    "fields": {
+      "workflow_file": "00000000-0000-0000-0001-000000000000",
+      "parameters": []
+    }
+  },
+  {
+    "model": "workflow_runs.argoworkflowrun",
+    "pk": "00000000-0000-0000-0002-000000000008",
+    "fields": {
+      "run_url": "http://localhost:29803/workflows/argo/test-workflow-old01",
+      "phase": "Succeeded",
+      "progress": "2/2",
+      "nodes": {
+        "test-workflow-old01": {
+          "id": "test-workflow-old01",
+          "name": "test-workflow-old01",
+          "displayName": "test-workflow-old01",
+          "phase": "Succeeded"
+        },
+        "test-workflow-old01-1": {
+          "id": "test-workflow-old01-1",
+          "name": "test-workflow-old01.cell-1",
+          "displayName": "cell-1",
+          "phase": "Succeeded"
+        },
+        "test-workflow-old01-2": {
+          "id": "test-workflow-old01-2",
+          "name": "test-workflow-old01.cell-2",
+          "displayName": "cell-2",
+          "phase": "Succeeded"
+        }
+      }
+    }
+  },
+  {
+    "model": "base_assets.baseasset",
+    "pk": "00000000-0000-0000-0002-000000000009",
+    "fields": {
+      "title": "test-workflow-old02",
+      "description": "",
+      "created": "2026-01-01T12:00:00.000Z",
+      "modified": "2026-01-01T12:00:00.000Z",
+      "owner": 2,
+      "virtual_lab": "test-virtual-lab-1",
+      "shared_with_scopes": [],
+      "shared_with_users": []
+    }
+  },
+  {
+    "model": "workflow_runs.baseworkflowrun",
+    "pk": "00000000-0000-0000-0002-000000000009",
+    "fields": {
+      "workflow_file": "00000000-0000-0000-0001-000000000000",
+      "parameters": []
+    }
+  },
+  {
+    "model": "workflow_runs.argoworkflowrun",
+    "pk": "00000000-0000-0000-0002-000000000009",
+    "fields": {
+      "run_url": "http://localhost:29803/workflows/argo/test-workflow-old02",
+      "phase": "Failed",
+      "progress": "1/2",
+      "nodes": {
+        "test-workflow-old02": {
+          "id": "test-workflow-old02",
+          "name": "test-workflow-old02",
+          "displayName": "test-workflow-old02",
+          "phase": "Failed"
+        },
+        "test-workflow-old02-1": {
+          "id": "test-workflow-old02-1",
+          "name": "test-workflow-old02.cell-1",
+          "displayName": "cell-1",
+          "phase": "Succeeded"
+        },
+        "test-workflow-old02-2": {
+          "id": "test-workflow-old02-2",
+          "name": "test-workflow-old02.cell-2",
+          "displayName": "cell-2",
+          "phase": "Failed"
+        }
+      }
+    }
+  },
+  {
+    "model": "base_assets.baseasset",
+    "pk": "00000000-0000-0000-0002-000000000010",
+    "fields": {
+      "title": "test-workflow-old03",
+      "description": "",
+      "created": "2026-01-01T13:00:00.000Z",
+      "modified": "2026-01-01T13:00:00.000Z",
+      "owner": 2,
+      "virtual_lab": "test-virtual-lab-1",
+      "shared_with_scopes": [],
+      "shared_with_users": []
+    }
+  },
+  {
+    "model": "workflow_runs.baseworkflowrun",
+    "pk": "00000000-0000-0000-0002-000000000010",
+    "fields": {
+      "workflow_file": "00000000-0000-0000-0001-000000000000",
+      "parameters": []
+    }
+  },
+  {
+    "model": "workflow_runs.argoworkflowrun",
+    "pk": "00000000-0000-0000-0002-000000000010",
+    "fields": {
+      "run_url": "http://localhost:29803/workflows/argo/test-workflow-old03",
+      "phase": "Succeeded",
+      "progress": "2/2",
+      "nodes": {
+        "test-workflow-old03": {
+          "id": "test-workflow-old03",
+          "name": "test-workflow-old03",
+          "displayName": "test-workflow-old03",
+          "phase": "Succeeded"
+        },
+        "test-workflow-old03-1": {
+          "id": "test-workflow-old03-1",
+          "name": "test-workflow-old03.cell-1",
+          "displayName": "cell-1",
+          "phase": "Succeeded"
+        },
+        "test-workflow-old03-2": {
+          "id": "test-workflow-old03-2",
+          "name": "test-workflow-old03.cell-2",
+          "displayName": "cell-2",
+          "phase": "Succeeded"
+        }
+      }
+    }
+  },
+  {
+    "model": "base_assets.baseasset",
+    "pk": "00000000-0000-0000-0002-000000000011",
+    "fields": {
+      "title": "test-workflow-old04",
+      "description": "",
+      "created": "2026-01-01T14:00:00.000Z",
+      "modified": "2026-01-01T14:00:00.000Z",
+      "owner": 2,
+      "virtual_lab": "test-virtual-lab-1",
+      "shared_with_scopes": [],
+      "shared_with_users": []
+    }
+  },
+  {
+    "model": "workflow_runs.baseworkflowrun",
+    "pk": "00000000-0000-0000-0002-000000000011",
+    "fields": {
+      "workflow_file": "00000000-0000-0000-0001-000000000000",
+      "parameters": []
+    }
+  },
+  {
+    "model": "workflow_runs.argoworkflowrun",
+    "pk": "00000000-0000-0000-0002-000000000011",
+    "fields": {
+      "run_url": "http://localhost:29803/workflows/argo/test-workflow-old04",
+      "phase": "Error",
+      "progress": "0/2",
+      "nodes": {
+        "test-workflow-old04": {
+          "id": "test-workflow-old04",
+          "name": "test-workflow-old04",
+          "displayName": "test-workflow-old04",
+          "phase": "Error"
+        },
+        "test-workflow-old04-1": {
+          "id": "test-workflow-old04-1",
+          "name": "test-workflow-old04.cell-1",
+          "displayName": "cell-1",
+          "phase": "Error"
+        },
+        "test-workflow-old04-2": {
+          "id": "test-workflow-old04-2",
+          "name": "test-workflow-old04.cell-2",
+          "displayName": "cell-2",
+          "phase": "Omitted"
+        }
+      }
+    }
+  },
+  {
+    "model": "base_assets.baseasset",
+    "pk": "00000000-0000-0000-0002-000000000012",
+    "fields": {
+      "title": "test-workflow-old05",
+      "description": "",
+      "created": "2026-01-01T15:00:00.000Z",
+      "modified": "2026-01-01T15:00:00.000Z",
+      "owner": 2,
+      "virtual_lab": "test-virtual-lab-1",
+      "shared_with_scopes": [],
+      "shared_with_users": []
+    }
+  },
+  {
+    "model": "workflow_runs.baseworkflowrun",
+    "pk": "00000000-0000-0000-0002-000000000012",
+    "fields": {
+      "workflow_file": "00000000-0000-0000-0001-000000000000",
+      "parameters": []
+    }
+  },
+  {
+    "model": "workflow_runs.argoworkflowrun",
+    "pk": "00000000-0000-0000-0002-000000000012",
+    "fields": {
+      "run_url": "http://localhost:29803/workflows/argo/test-workflow-old05",
+      "phase": "Succeeded",
+      "progress": "2/2",
+      "nodes": {
+        "test-workflow-old05": {
+          "id": "test-workflow-old05",
+          "name": "test-workflow-old05",
+          "displayName": "test-workflow-old05",
+          "phase": "Succeeded"
+        },
+        "test-workflow-old05-1": {
+          "id": "test-workflow-old05-1",
+          "name": "test-workflow-old05.cell-1",
+          "displayName": "cell-1",
+          "phase": "Succeeded"
+        },
+        "test-workflow-old05-2": {
+          "id": "test-workflow-old05-2",
+          "name": "test-workflow-old05.cell-2",
+          "displayName": "cell-2",
+          "phase": "Succeeded"
+        }
+      }
+    }
+  },
+  {
+    "model": "base_assets.baseasset",
+    "pk": "00000000-0000-0000-0002-000000000013",
+    "fields": {
+      "title": "test-workflow-old06",
+      "description": "",
+      "created": "2026-01-01T16:00:00.000Z",
+      "modified": "2026-01-01T16:00:00.000Z",
+      "owner": 2,
+      "virtual_lab": "test-virtual-lab-1",
+      "shared_with_scopes": [],
+      "shared_with_users": []
+    }
+  },
+  {
+    "model": "workflow_runs.baseworkflowrun",
+    "pk": "00000000-0000-0000-0002-000000000013",
+    "fields": {
+      "workflow_file": "00000000-0000-0000-0001-000000000000",
+      "parameters": []
+    }
+  },
+  {
+    "model": "workflow_runs.argoworkflowrun",
+    "pk": "00000000-0000-0000-0002-000000000013",
+    "fields": {
+      "run_url": "http://localhost:29803/workflows/argo/test-workflow-old06",
+      "phase": "Failed",
+      "progress": "0/2",
+      "nodes": {
+        "test-workflow-old06": {
+          "id": "test-workflow-old06",
+          "name": "test-workflow-old06",
+          "displayName": "test-workflow-old06",
+          "phase": "Failed"
+        },
+        "test-workflow-old06-1": {
+          "id": "test-workflow-old06-1",
+          "name": "test-workflow-old06.cell-1",
+          "displayName": "cell-1",
+          "phase": "Failed"
+        },
+        "test-workflow-old06-2": {
+          "id": "test-workflow-old06-2",
+          "name": "test-workflow-old06.cell-2",
+          "displayName": "cell-2",
+          "phase": "Omitted"
+        }
+      }
+    }
   }
 ]
