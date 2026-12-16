@@ -138,5 +138,7 @@ conf:
   services:
     # NaaVRE-catalogue-service API URL
     naavreCatalogueServiceUrl:
+    # NaaVRE-workflow-service API URL (optional)
+    naavreWorkflowServiceUrl:
   # Verify SSL for external requests (e.g. Keycloak and Catalogue service). Setting this "false" is insecure, and should only be used in a local testing environment.
   verifySSL: "true"
