@@ -4,6 +4,7 @@ import React, {ReactNode} from "react";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import Providers from "@/app/providers";
+import {AppRouterCacheProvider} from "@mui/material-nextjs/v16-appRouter";
 
 export const metadata: Metadata = {
   title: {
@@ -27,6 +28,7 @@ export default async function RootLayout({children}: { children: ReactNode }) {
     </head>
     <body>
       <div className="min-h-screen flex flex-col md:flex-row mx-auto bg-surfaceContainer">
+        <AppRouterCacheProvider>
         <Providers>
         <Nav />
         <div className="mx-auto w-full flex flex-col space-y-5 py-5 md:px-5">
@@ -36,6 +38,7 @@ export default async function RootLayout({children}: { children: ReactNode }) {
           <Footer />
         </div>
         </Providers>
+        </AppRouterCacheProvider>
       </div>
     </body>
     </html>
